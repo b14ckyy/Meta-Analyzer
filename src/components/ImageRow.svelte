@@ -53,20 +53,12 @@
     appState.removeJob(job.id);
   }
 
-  async function handleRequeue() {
+  function handleRequeue() {
     if (job.status !== 'done' && job.status !== 'error' && job.status !== 'skipped' && job.status !== 'donePending') return;
+    // Re-Queue setzt den Job nur auf pending — der laufende bzw. manuelle Start
+    // (ControlBar) entscheidet, ob und wann er verarbeitet wird. Ein Stop bleibt
+    // also auch nach einem Re-Queue bestehen.
     appState.requeueJob(job.id);
-    if (!appState.isProcessing) {
-      // Start just this one job immediately
-      const singleJob = { ...job, status: 'pending' as const, tags: [], existingTags: [], errorMsg: null };
-      appState.setProcessing(true);
-      appState.setPaused(false);
-      try {
-        await commands.startProcessing([singleJob], appState.settings, appState.activeProfile);
-      } catch {
-        appState.setProcessing(false);
-      }
-    }
   }
 </script>
 
