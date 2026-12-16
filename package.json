@@ -1,6 +1,6 @@
 {
   "name": "meta-analyzer",
-  "version": "26.7.8",
+  "version": "26.12.16",
   "description": "AI-powered image meta tagger with Tauri and LM Studio",
   "type": "module",
   "scripts": {

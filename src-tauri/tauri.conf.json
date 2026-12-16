@@ -1,6 +1,6 @@
 {
   "productName": "Meta-Analyzer",
-  "version": "26.7.8",
+  "version": "26.12.16",
   "identifier": "com.meta-analyzer.app",
   "build": {
     "beforeDevCommand": "npm run dev",

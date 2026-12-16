@@ -1923,7 +1923,7 @@ dependencies = [
 
 [[package]]
 name = "meta-analyzer"
-version = "26.7.8"
+version = "26.12.16"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
